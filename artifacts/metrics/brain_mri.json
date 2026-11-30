@@ -1,0 +1,266 @@
+{
+  "key": "brain_mri",
+  "title": "Brain MRI",
+  "backend": "resnet50",
+  "model": "Stacking Ensemble",
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "n_images": 200,
+  "n_dev": 160,
+  "n_test": 40,
+  "pca_components": 40,
+  "cv_folds": 5,
+  "cv": [
+    {
+      "model": "Stacking Ensemble",
+      "time_s": 3.6533,
+      "acc_mean": 0.7875,
+      "acc_std": 0.08,
+      "f1_mean": 0.778,
+      "f1_std": 0.0787,
+      "prec_mean": 0.8072,
+      "prec_std": 0.0834,
+      "rec_mean": 0.7875,
+      "rec_std": 0.08
+    },
+    {
+      "model": "SVM (RBF)",
+      "time_s": 0.2798,
+      "acc_mean": 0.7812,
+      "acc_std": 0.0948,
+      "f1_mean": 0.7698,
+      "f1_std": 0.0978,
+      "prec_mean": 0.7819,
+      "prec_std": 0.0972,
+      "rec_mean": 0.7812,
+      "rec_std": 0.0948
+    },
+    {
+      "model": "k-Nearest Neighbors",
+      "time_s": 2.645,
+      "acc_mean": 0.775,
+      "acc_std": 0.0606,
+      "f1_mean": 0.7596,
+      "f1_std": 0.0593,
+      "prec_mean": 0.7907,
+      "prec_std": 0.0707,
+      "rec_mean": 0.775,
+      "rec_std": 0.0606
+    },
+    {
+      "model": "Logistic Regression",
+      "time_s": 0.4208,
+      "acc_mean": 0.7562,
+      "acc_std": 0.1176,
+      "f1_mean": 0.7567,
+      "f1_std": 0.1158,
+      "prec_mean": 0.7742,
+      "prec_std": 0.1213,
+      "rec_mean": 0.7562,
+      "rec_std": 0.1176
+    },
+    {
+      "model": "Gradient Boosting",
+      "time_s": 2.2454,
+      "acc_mean": 0.7375,
+      "acc_std": 0.0729,
+      "f1_mean": 0.7302,
+      "f1_std": 0.0758,
+      "prec_mean": 0.7614,
+      "prec_std": 0.0719,
+      "rec_mean": 0.7375,
+      "rec_std": 0.0729
+    },
+    {
+      "model": "Random Forest",
+      "time_s": 1.4288,
+      "acc_mean": 0.7375,
+      "acc_std": 0.0643,
+      "f1_mean": 0.7207,
+      "f1_std": 0.0725,
+      "prec_mean": 0.738,
+      "prec_std": 0.063,
+      "rec_mean": 0.7375,
+      "rec_std": 0.0643
+    },
+    {
+      "model": "Naive Bayes",
+      "time_s": 0.1839,
+      "acc_mean": 0.675,
+      "acc_std": 0.0424,
+      "f1_mean": 0.6401,
+      "f1_std": 0.0441,
+      "prec_mean": 0.7005,
+      "prec_std": 0.0776,
+      "rec_mean": 0.675,
+      "rec_std": 0.0424
+    },
+    {
+      "model": "Decision Tree",
+      "time_s": 0.3419,
+      "acc_mean": 0.5688,
+      "acc_std": 0.0723,
+      "f1_mean": 0.5632,
+      "f1_std": 0.0759,
+      "prec_mean": 0.5811,
+      "prec_std": 0.093,
+      "rec_mean": 0.5688,
+      "rec_std": 0.0723
+    }
+  ],
+  "tuning": {
+    "model": "Stacking Ensemble",
+    "baseline_f1": 0.778,
+    "grid": null,
+    "random": null,
+    "winner": "default"
+  },
+  "test": {
+    "accuracy": 0.7,
+    "precision": 0.6875,
+    "recall": 0.7,
+    "f1": 0.6776,
+    "roc_auc": 0.8942,
+    "n_test": 40,
+    "confusion_matrix": [
+      [
+        5,
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        4,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        9
+      ]
+    ],
+    "report": {
+      "glioma": {
+        "precision": 0.7142857142857143,
+        "recall": 0.5,
+        "f1-score": 0.5882352941176471,
+        "support": 10.0
+      },
+      "meningioma": {
+        "precision": 0.5714285714285714,
+        "recall": 0.4,
+        "f1-score": 0.47058823529411764,
+        "support": 10.0
+      },
+      "notumor": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 10.0
+      },
+      "pituitary": {
+        "precision": 0.75,
+        "recall": 0.9,
+        "f1-score": 0.8181818181818182,
+        "support": 10.0
+      },
+      "accuracy": 0.7,
+      "macro avg": {
+        "precision": 0.6875,
+        "recall": 0.7,
+        "f1-score": 0.6775846702317291,
+        "support": 40.0
+      },
+      "weighted avg": {
+        "precision": 0.6875,
+        "recall": 0.7,
+        "f1-score": 0.677584670231729,
+        "support": 40.0
+      }
+    }
+  },
+  "learning_curve": {
+    "sizes": [
+      38,
+      60,
+      83,
+      105,
+      128
+    ],
+    "train": [
+      NaN,
+      0.9433,
+      0.9759,
+      0.9867,
+      0.9922
+    ],
+    "val": [
+      NaN,
+      0.5312,
+      0.6062,
+      0.8,
+      0.7875
+    ]
+  },
+  "importance": [
+    {
+      "component": "PC1",
+      "importance": 0.1475
+    },
+    {
+      "component": "PC3",
+      "importance": 0.12
+    },
+    {
+      "component": "PC5",
+      "importance": 0.07
+    },
+    {
+      "component": "PC7",
+      "importance": 0.0475
+    },
+    {
+      "component": "PC2",
+      "importance": 0.045
+    },
+    {
+      "component": "PC12",
+      "importance": 0.03
+    },
+    {
+      "component": "PC8",
+      "importance": 0.0175
+    },
+    {
+      "component": "PC4",
+      "importance": 0.0175
+    },
+    {
+      "component": "PC29",
+      "importance": 0.0175
+    },
+    {
+      "component": "PC13",
+      "importance": 0.015
+    }
+  ],
+  "class_counts": {
+    "glioma": 50,
+    "meningioma": 50,
+    "notumor": 50,
+    "pituitary": 50
+  }
+}

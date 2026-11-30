@@ -1,0 +1,276 @@
+{
+  "key": "ct_scan",
+  "title": "Head CT",
+  "backend": "resnet50",
+  "model": "SVM (RBF)",
+  "classes": [
+    "CT Hemorrhage",
+    "CT Normal"
+  ],
+  "n_images": 100,
+  "n_dev": 80,
+  "n_test": 20,
+  "pca_components": 40,
+  "cv_folds": 5,
+  "cv": [
+    {
+      "model": "SVM (RBF)",
+      "time_s": 0.1272,
+      "acc_mean": 0.775,
+      "acc_std": 0.0637,
+      "f1_mean": 0.7738,
+      "f1_std": 0.0643,
+      "prec_mean": 0.7799,
+      "prec_std": 0.0625,
+      "rec_mean": 0.775,
+      "rec_std": 0.0637
+    },
+    {
+      "model": "Stacking Ensemble",
+      "time_s": 3.0946,
+      "acc_mean": 0.775,
+      "acc_std": 0.0637,
+      "f1_mean": 0.7714,
+      "f1_std": 0.0665,
+      "prec_mean": 0.7905,
+      "prec_std": 0.0635,
+      "rec_mean": 0.775,
+      "rec_std": 0.0637
+    },
+    {
+      "model": "Logistic Regression",
+      "time_s": 0.2191,
+      "acc_mean": 0.7625,
+      "acc_std": 0.0612,
+      "f1_mean": 0.7574,
+      "f1_std": 0.0638,
+      "prec_mean": 0.7836,
+      "prec_std": 0.0611,
+      "rec_mean": 0.7625,
+      "rec_std": 0.0612
+    },
+    {
+      "model": "Random Forest",
+      "time_s": 1.1612,
+      "acc_mean": 0.7375,
+      "acc_std": 0.1212,
+      "f1_mean": 0.7307,
+      "f1_std": 0.1256,
+      "prec_mean": 0.7582,
+      "prec_std": 0.126,
+      "rec_mean": 0.7375,
+      "rec_std": 0.1212
+    },
+    {
+      "model": "Gradient Boosting",
+      "time_s": 0.5334,
+      "acc_mean": 0.725,
+      "acc_std": 0.0848,
+      "f1_mean": 0.7223,
+      "f1_std": 0.0847,
+      "prec_mean": 0.7379,
+      "prec_std": 0.0959,
+      "rec_mean": 0.725,
+      "rec_std": 0.0848
+    },
+    {
+      "model": "k-Nearest Neighbors",
+      "time_s": 1.6857,
+      "acc_mean": 0.6375,
+      "acc_std": 0.0729,
+      "f1_mean": 0.6345,
+      "f1_std": 0.0722,
+      "prec_mean": 0.644,
+      "prec_std": 0.0775,
+      "rec_mean": 0.6375,
+      "rec_std": 0.0729
+    },
+    {
+      "model": "Decision Tree",
+      "time_s": 0.1491,
+      "acc_mean": 0.6375,
+      "acc_std": 0.1,
+      "f1_mean": 0.621,
+      "f1_std": 0.104,
+      "prec_mean": 0.6687,
+      "prec_std": 0.1175,
+      "rec_mean": 0.6375,
+      "rec_std": 0.1
+    },
+    {
+      "model": "Naive Bayes",
+      "time_s": 0.1327,
+      "acc_mean": 0.5875,
+      "acc_std": 0.0637,
+      "f1_mean": 0.5049,
+      "f1_std": 0.107,
+      "prec_mean": 0.6425,
+      "prec_std": 0.2092,
+      "rec_mean": 0.5875,
+      "rec_std": 0.0637
+    }
+  ],
+  "tuning": {
+    "model": "SVM (RBF)",
+    "baseline_f1": 0.7738,
+    "grid": {
+      "best_score": 0.7738,
+      "best_params": {
+        "clf__C": "1",
+        "clf__gamma": "scale"
+      }
+    },
+    "random": {
+      "best_score": 0.7447,
+      "best_params": {
+        "clf__C": "5.342937261279771",
+        "clf__gamma": "0.0007476312062252305"
+      }
+    },
+    "winner": "grid"
+  },
+  "test": {
+    "accuracy": 0.7,
+    "precision": 0.7083,
+    "recall": 0.7,
+    "f1": 0.697,
+    "roc_auc": 0.73,
+    "n_test": 20,
+    "confusion_matrix": [
+      [
+        6,
+        4
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "report": {
+      "CT Hemorrhage": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1-score": 0.6666666666666666,
+        "support": 10.0
+      },
+      "CT Normal": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1-score": 0.7272727272727273,
+        "support": 10.0
+      },
+      "accuracy": 0.7,
+      "macro avg": {
+        "precision": 0.7083333333333333,
+        "recall": 0.7,
+        "f1-score": 0.696969696969697,
+        "support": 20.0
+      },
+      "weighted avg": {
+        "precision": 0.7083333333333333,
+        "recall": 0.7,
+        "f1-score": 0.696969696969697,
+        "support": 20.0
+      }
+    },
+    "roc": {
+      "fpr": [
+        0.0,
+        0.1,
+        0.1,
+        0.2,
+        0.2,
+        0.4,
+        0.4,
+        0.5,
+        0.5,
+        0.6,
+        0.6,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.0,
+        0.4,
+        0.4,
+        0.6,
+        0.6,
+        0.8,
+        0.8,
+        0.9,
+        0.9,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "learning_curve": {
+    "sizes": [
+      19,
+      30,
+      41,
+      52,
+      64
+    ],
+    "train": [
+      NaN,
+      NaN,
+      0.9951,
+      0.9846,
+      0.9594
+    ],
+    "val": [
+      NaN,
+      NaN,
+      0.7375,
+      0.725,
+      0.775
+    ]
+  },
+  "importance": [
+    {
+      "component": "PC3",
+      "importance": 0.13
+    },
+    {
+      "component": "PC7",
+      "importance": 0.1
+    },
+    {
+      "component": "PC8",
+      "importance": 0.04
+    },
+    {
+      "component": "PC21",
+      "importance": 0.04
+    },
+    {
+      "component": "PC25",
+      "importance": 0.03
+    },
+    {
+      "component": "PC22",
+      "importance": 0.015
+    },
+    {
+      "component": "PC20",
+      "importance": 0.015
+    },
+    {
+      "component": "PC4",
+      "importance": 0.015
+    },
+    {
+      "component": "PC1",
+      "importance": 0.015
+    },
+    {
+      "component": "PC5",
+      "importance": 0.01
+    }
+  ],
+  "class_counts": {
+    "CT Hemorrhage": 50,
+    "CT Normal": 50
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "key": "thyroid_ultrasound",
+  "title": "Thyroid Ultrasound",
+  "backend": "resnet50",
+  "model": "Logistic Regression",
+  "classes": [
+    "TI-RADS_2",
+    "TI-RADS_3",
+    "TI-RADS_4a",
+    "TI-RADS_4b",
+    "TI-RADS_4c",
+    "TI-RADS_5"
+  ],
+  "n_images": 100,
+  "n_dev": 85,
+  "n_test": 15,
+  "pca_components": 40,
+  "cv_folds": 5,
+  "cv": [
+    {
+      "model": "Logistic Regression",
+      "time_s": 0.3108,
+      "acc_mean": 0.2118,
+      "acc_std": 0.06,
+      "f1_mean": 0.1883,
+      "f1_std": 0.0546,
+      "prec_mean": 0.2279,
+      "prec_std": 0.075,
+      "rec_mean": 0.2,
+      "rec_std": 0.0689
+    },
+    {
+      "model": "Random Forest",
+      "time_s": 1.2565,
+      "acc_mean": 0.2118,
+      "acc_std": 0.1026,
+      "f1_mean": 0.1811,
+      "f1_std": 0.1083,
+      "prec_mean": 0.1724,
+      "prec_std": 0.1029,
+      "rec_mean": 0.2083,
+      "rec_std": 0.109
+    },
+    {
+      "model": "k-Nearest Neighbors",
+      "time_s": 1.6677,
+      "acc_mean": 0.1529,
+      "acc_std": 0.0956,
+      "f1_mean": 0.1553,
+      "f1_std": 0.0832,
+      "prec_mean": 0.204,
+      "prec_std": 0.0871,
+      "rec_mean": 0.1472,
+      "rec_std": 0.0984
+    },
+    {
+      "model": "Decision Tree",
+      "time_s": 0.1466,
+      "acc_mean": 0.1765,
+      "acc_std": 0.1488,
+      "f1_mean": 0.1526,
+      "f1_std": 0.1276,
+      "prec_mean": 0.1381,
+      "prec_std": 0.115,
+      "rec_mean": 0.1889,
+      "rec_std": 0.1604
+    },
+    {
+      "model": "SVM (RBF)",
+      "time_s": 0.1552,
+      "acc_mean": 0.2,
+      "acc_std": 0.06,
+      "f1_mean": 0.1441,
+      "f1_std": 0.0639,
+      "prec_mean": 0.1527,
+      "prec_std": 0.0797,
+      "rec_mean": 0.1861,
+      "rec_std": 0.0606
+    },
+    {
+      "model": "Naive Bayes",
+      "time_s": 0.1448,
+      "acc_mean": 0.1529,
+      "acc_std": 0.0798,
+      "f1_mean": 0.1236,
+      "f1_std": 0.0733,
+      "prec_mean": 0.1293,
+      "prec_std": 0.103,
+      "rec_mean": 0.1472,
+      "rec_std": 0.0754
+    },
+    {
+      "model": "Gradient Boosting",
+      "time_s": 2.3789,
+      "acc_mean": 0.1294,
+      "acc_std": 0.0686,
+      "f1_mean": 0.1202,
+      "f1_std": 0.0668,
+      "prec_mean": 0.1337,
+      "prec_std": 0.0961,
+      "rec_mean": 0.125,
+      "rec_std": 0.0724
+    },
+    {
+      "model": "Stacking Ensemble",
+      "time_s": 3.3625,
+      "acc_mean": 0.1412,
+      "acc_std": 0.0288,
+      "f1_mean": 0.1043,
+      "f1_std": 0.0261,
+      "prec_mean": 0.0979,
+      "prec_std": 0.0401,
+      "rec_mean": 0.1278,
+      "rec_std": 0.0333
+    }
+  ],
+  "tuning": {
+    "model": "Logistic Regression",
+    "baseline_f1": 0.1883,
+    "grid": {
+      "best_score": 0.1923,
+      "best_params": {
+        "clf__C": "0.1"
+      }
+    },
+    "random": {
+      "best_score": 0.2007,
+      "best_params": {
+        "clf__C": "56.69849511478853"
+      }
+    },
+    "winner": "random"
+  },
+  "test": {
+    "accuracy": 0.2,
+    "precision": 0.1722,
+    "recall": 0.1944,
+    "f1": 0.175,
+    "roc_auc": 0.5014,
+    "n_test": 15,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "report": {
+      "TI-RADS_2": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4,
+        "support": 3.0
+      },
+      "TI-RADS_3": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1-score": 0.4,
+        "support": 2.0
+      },
+      "TI-RADS_4a": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "TI-RADS_4b": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "TI-RADS_4c": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "TI-RADS_5": {
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.25,
+        "support": 3.0
+      },
+      "accuracy": 0.2,
+      "macro avg": {
+        "precision": 0.1722222222222222,
+        "recall": 0.19444444444444442,
+        "f1-score": 0.17500000000000002,
+        "support": 15.0
+      },
+      "weighted avg": {
+        "precision": 0.18444444444444444,
+        "recall": 0.2,
+        "f1-score": 0.18333333333333332,
+        "support": 15.0
+      }
+    }
+  },
+  "learning_curve": {
+    "sizes": [
+      20,
+      32,
+      44,
+      56,
+      68
+    ],
+    "train": [
+      NaN,
+      NaN,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "val": [
+      NaN,
+      NaN,
+      0.1294,
+      0.1529,
+      0.2235
+    ]
+  },
+  "importance": [
+    {
+      "component": "PC25",
+      "importance": 0.0933
+    },
+    {
+      "component": "PC40",
+      "importance": 0.0467
+    },
+    {
+      "component": "PC2",
+      "importance": 0.0467
+    },
+    {
+      "component": "PC7",
+      "importance": 0.04
+    },
+    {
+      "component": "PC18",
+      "importance": 0.0333
+    },
+    {
+      "component": "PC4",
+      "importance": 0.0333
+    },
+    {
+      "component": "PC3",
+      "importance": 0.0267
+    },
+    {
+      "component": "PC9",
+      "importance": 0.02
+    },
+    {
+      "component": "PC30",
+      "importance": 0.0133
+    },
+    {
+      "component": "PC13",
+      "importance": 0.0133
+    }
+  ],
+  "class_counts": {
+    "TI-RADS_2": 16,
+    "TI-RADS_3": 14,
+    "TI-RADS_4a": 17,
+    "TI-RADS_4b": 17,
+    "TI-RADS_4c": 17,
+    "TI-RADS_5": 19
+  }
+}
